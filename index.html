@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Obras - SIE</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      padding: 30px;
+      transition: 0.3s;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .color-btn {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 14px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #111827;
+      color: white;
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      display: inline-block;
+    }
+
+    .licitacao { background: #fff3cd; }
+    .projeto { background: #dbeafe; }
+    .finalizado { background: #d1fae5; }
+    .travado { background: #fee2e2; }
+    .elaboracao { background: #f3e8ff; }
+    .licitada { background: #fde68a; }
+
+    .form-box {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 1px solid #ddd;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+    }
+
+    button.main-btn {
+      background: #111827;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div style="background: linear-gradient(135deg, #111827, #1f2937); padding: 35px; border-radius: 20px; margin-bottom: 30px; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.12);">
+    <h1 style="font-size: 36px; margin-bottom: 12px; color: white;">
+      Controle de Obras - Secretaria de Infraestrutura Estratégica
+    </h1>
+
+    <p style="color: #e5e7eb; font-size: 16px; line-height: 1.6; max-width: 900px; margin-bottom: 25px;">
+      Painel público e interativo para acompanhamento das obras em andamento, processos de licitação, projetos em desenvolvimento e entregas finalizadas da Secretaria de Infraestrutura Estratégica. A plataforma permite atualização em tempo real, visualização por status, horários e identificação rápida por cores e emojis.
+    </p>
+
+    <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+      <div style="background: rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 14px; min-width: 180px;">
+        <strong style="font-size: 14px; color: #d1d5db;">Obras monitoradas</strong><br>
+        <span style="font-size: 22px; font-weight: bold;">+30 projetos</span>
+      </div>
+
+      <div style="background: rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 14px; min-width: 180px;">
+        <strong style="font-size: 14px; color: #d1d5db;">Atualização</strong><br>
+        <span style="font-size: 22px; font-weight: bold;">Tempo real</span>
+      </div>
+
+      <div style="background: rgba(255,255,255,0.08); padding: 14px 18px; border-radius: 14px; min-width: 180px;">
+        <strong style="font-size: 14px; color: #d1d5db;">Acesso</strong><br>
+        <span style="font-size: 22px; font-weight: bold;">Público</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
+    <button class="main-btn" onclick="toggleTheme()">🌙 / ☀️ Alternar Modo Escuro</button>
+  </div>
+
+  <div class="controls">
+    <button class="color-btn" style="background:pink" onclick="mudarCor('pink')"></button>
+    <button class="color-btn" style="background:purple" onclick="mudarCor('purple')"></button>
+    <button class="color-btn" style="background:orange" onclick="mudarCor('orange')"></button>
+    <button class="color-btn" style="background:skyblue" onclick="mudarCor('skyblue')"></button>
+    <button class="color-btn" style="background:lightgreen" onclick="mudarCor('lightgreen')"></button>
+  </div>
+
+  <table id="tabelaObras">
+    <thead>
+      <tr>
+        <th>Obra</th>
+        <th>Status</th>
+        <th>Horário</th>
+        <th>Emoji</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Praça do Planalto</td>
+        <td><span class="status licitacao">Encaminhado para licitação</span></td>
+        <td>08:00</td>
+        <td>🏗️</td>
+      </tr>
+      <tr>
+        <td>Pista de Skate</td>
+        <td><span class="status licitacao">Em licitação</span></td>
+        <td>09:30</td>
+        <td>🛹</td>
+      </tr>
+      <tr>
+        <td>Praça dos Poloneses</td>
+        <td><span class="status finalizado">Projeto finalizado</span></td>
+        <td>14:00</td>
+        <td>✅</td>
+      </tr>
+      <tr>
+        <td>Recuperação do telhado arena</td>
+        <td><span class="status travado">Travado</span></td>
+        <td>16:00</td>
+        <td>⚠️</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="form-box">
+    <h2>Adicionar Nova Obra</h2>
+
+    <input type="text" id="obra" placeholder="Nome da obra">
+
+    <select id="status">
+      <option value="licitacao">Em licitação</option>
+      <option value="projeto">Em projeto</option>
+      <option value="finalizado">Projeto finalizado</option>
+      <option value="travado">Travado</option>
+      <option value="elaboracao">Em elaboração</option>
+      <option value="licitada">Licitada</option>
+    </select>
+
+    <input type="time" id="horario">
+    <select id="emoji">
+      <option value="🏗️">🏗️ Construção</option>
+      <option value="🚧">🚧 Em andamento</option>
+      <option value="✅">✅ Finalizado</option>
+      <option value="⚠️">⚠️ Atenção</option>
+      <option value="📍">📍 Local</option>
+      <option value="🛣️">🛣️ Pavimentação</option>
+      <option value="🏫">🏫 Escola</option>
+      <option value="🌳">🌳 Praça</option>
+    </select>
+
+    <button class="main-btn" onclick="adicionarObra()">Adicionar Obra</button>
+  </div>
+</div>
+
+<script>
+function toggleTheme() {
+  const body = document.body;
+  const container = document.querySelector('.container');
+
+  if (body.style.background === 'rgb(24, 24, 27)' || body.classList.contains('dark-mode')) {
+    body.style.background = '#f4f4f4';
+    body.style.color = '#111';
+    container.style.background = '#ffffff';
+    body.classList.remove('dark-mode');
+  } else {
+    body.style.background = '#18181b';
+    body.style.color = '#ffffff';
+    container.style.background = '#27272a';
+    body.classList.add('dark-mode');
+  }
+}
+
+function mudarCor(cor) {
+  document.body.style.background = cor;
+}
+
+function adicionarObra() {
+  const obra = document.getElementById('obra').value;
+  const status = document.getElementById('status').value;
+  const horario = document.getElementById('horario').value || '-';
+  const emoji = document.getElementById('emoji').value || '🏗️';
+
+  if (!obra) {
+    alert('Digite o nome da obra');
+    return;
+  }
+
+  const tabela = document.querySelector('#tabelaObras tbody');
+  const novaLinha = document.createElement('tr');
+
+  novaLinha.innerHTML = `
+    <td>${obra}</td>
+    <td><span class="status ${status}">${document.getElementById('status').options[document.getElementById('status').selectedIndex].text}</span></td>
+    <td>${horario}</td>
+    <td>${emoji}</td>
+  `;
+
+  tabela.appendChild(novaLinha);
+
+  document.getElementById('obra').value = '';
+  document.getElementById('horario').value = '';
+  document.getElementById('emoji').value = '';
+}
+</script>
+
+</body>
+</html>
